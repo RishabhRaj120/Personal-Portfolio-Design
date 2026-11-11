@@ -1,0 +1,121 @@
+/* GitHub Homepage Pixel Grid Styles */
+.wrapper {
+  box-sizing: border-box;
+  isolation: isolate;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.wrapper[data-dim-trail="true"] .trail {
+  opacity: 0.5;
+}
+
+.svg {
+  flex: none;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.gridLine {
+  fill: none;
+  stroke-width: 0.094px;
+  shape-rendering: crispEdges;
+}
+
+/* Corner Dots Cluster (as seen on github.com hero) */
+.cornerDots {
+  --corner-dot-step: 0.35s;
+}
+
+.cornerDot {
+  opacity: 0;
+  shape-rendering: crispEdges;
+}
+
+.cornerDot[data-static="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cornerDots[data-animate="true"] .cornerDot {
+    animation: cornerDotChase calc(4 * var(--corner-dot-step)) cubic-bezier(0.5, 1, 0.89, 1) infinite;
+    animation-delay: calc((var(--corner-dot-index) - 4) * var(--corner-dot-step));
+  }
+}
+
+@keyframes cornerDotChase {
+  0%, 25% {
+    opacity: 1;
+  }
+  90%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Interactive Cursor Pixel Trail */
+.trail {
+  transition: opacity 0.2s ease-out;
+}
+
+.trailPixel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.5s cubic-bezier(0.3, 0.41, 0.04, 1.01);
+  transform: scale(1);
+  shape-rendering: crispEdges;
+}
+
+.trailPixelExiting {
+  transform: scale(0);
+}
+
+/* Autonomous Moving Grid Packets (Pixels moving across the grid) */
+.movingStream {
+  transition: opacity 0.3s ease-out;
+}
+
+.streamPixel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  shape-rendering: crispEdges;
+  transition: transform 0.2s cubic-bezier(0.3, 0.41, 0.04, 1.01), opacity 0.2s ease-out;
+}
+
+.streamPixelEntering {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.streamPixelActive {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.streamPixelExiting {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .trailPixel {
+    display: none !important;
+  }
+  .streamPixel {
+    display: none !important;
+  }
+  .cornerDots[data-animate="true"] .cornerDot {
+    animation: none !important;
+    opacity: 0.3 !important;
+  }
+  .cornerDot[data-static="true"] {
+    opacity: 0.8 !important;
+  }
+}
